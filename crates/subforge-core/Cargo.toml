@@ -1,0 +1,33 @@
+[package]
+name = "subforge-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Core DAG scheduler, SQLite WAL storage, content-addressed cache, model manager, and local HTTP/WS API for SubForge"
+
+[dependencies]
+subforge-subtitle = { path = "../subforge-subtitle" }
+subforge-media = { path = "../subforge-media" }
+subforge-providers = { path = "../subforge-providers" }
+subforge-asr = { path = "../subforge-asr" }
+subforge-translate = { path = "../subforge-translate" }
+
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+sha2.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+futures-util.workspace = true
+rusqlite.workspace = true
+axum.workspace = true
+tower-http.workspace = true
+dirs.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

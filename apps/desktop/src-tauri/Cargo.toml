@@ -1,0 +1,36 @@
+[package]
+name = "subforge-desktop"
+version = "0.1.0"
+description = "SubForge — high-performance video subtitle transcription & translation desktop app"
+authors = ["SubForge"]
+edition = "2021"
+rust-version = "1.77"
+
+# Standalone package so `cargo check --manifest-path apps/desktop/src-tauri/Cargo.toml`
+# works independently of the root Rust workspace.
+[workspace]
+
+[lib]
+name = "subforge_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+# Used for production/standalone builds so Tauri embeds `../dist` instead of connecting to `devUrl`.
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+subforge-core = { path = "../../../crates/subforge-core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "2"
+dirs = "5"
+chrono = { version = "0.4", features = ["serde"] }

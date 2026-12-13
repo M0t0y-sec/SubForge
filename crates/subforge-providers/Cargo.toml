@@ -1,0 +1,26 @@
+[package]
+name = "subforge-providers"
+version = "0.1.0"
+edition = "2021"
+description = "SubForge LLM/MT provider abstraction with rate limiting, AIMD concurrency, circuit breaker, failover, cost accounting, and secret store"
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time", "macros", "fs", "io-util", "net"] }
+tracing = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+
+[target.'cfg(not(windows))'.dependencies]
+keyring = "3"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }

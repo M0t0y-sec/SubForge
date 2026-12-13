@@ -1,0 +1,12 @@
+[package]
+name = "subforge-subtitle"
+version = "0.1.0"
+edition = "2021"
+description = "Canonical subtitle models, format parsers/serializers, semantic segmentation, typography layout, QA, and Whisper hallucination detection for SubForge"
+
+[dependencies]
+flate2 = "1"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
